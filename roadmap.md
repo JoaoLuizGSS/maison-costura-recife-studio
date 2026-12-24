@@ -19,3 +19,8 @@
 - [x] Adicionar oficinas, contatos e ocultação automática em Recife.
 - [x] Atualizar Ajustes, FAQ, assistente, Instagram e descrição de busca sem alterar formulário ou demais conteúdos.
 - [x] Testar datas, mensagens, links e visual no celular; buscar referências antigas. Não publicar.
+
+## Atualização de vagas e turma (somente prévia)
+- [x] Atualizar idade e vagas infantis em card, FAQ e Assistente.
+- [x] Atualizar duração e turma de Ajustes, com retorno automático após 09/01 em Recife.
+- [x] Atualizar testes, conferir no navegador e buscar conteúdo antigo. Não publicar.

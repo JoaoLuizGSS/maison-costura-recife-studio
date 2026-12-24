@@ -2,7 +2,7 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
-import { address, contacts, courses, getActiveWorkshops, instagramUrl } from "@/lib/site";
+import { address, contacts, courses, getActiveWorkshops, getAjustesCourse, instagramUrl } from "@/lib/site";
 import {
   createLovableAiGatewayProvider,
   getLovableAiGatewayRunId,
@@ -17,13 +17,14 @@ export function buildSystemPrompt(now: Date = new Date()): string {
   const tatiana = contacts.find((c) => c.id === "tatiana")!;
   const laura = contacts.find((c) => c.id === "laura")!;
   const activeWorkshops = getActiveWorkshops(now);
-  const workshopFacts = activeWorkshops.map((w) => `- ${w.name}: ${w.description} Data: ${w.date}; horário: ${w.schedule}; investimento: ${w.price}; pagamento: ${w.payment}; ${w.group}.${w.badge ? ` ${w.badge}.` : ""}${w.id === "infantil" ? " Consulte a equipe sobre a idade indicada." : ""}`).join("\n");
+  const ajustes = getAjustesCourse(now);
+  const workshopFacts = activeWorkshops.map((w) => `- ${w.name}: ${w.description} Data: ${w.date}; horário: ${w.schedule}; investimento: ${w.price}; pagamento: ${w.payment}; ${w.group}.${w.badge ? ` ${w.badge}.` : ""}${w.age ? ` Idade: ${w.age}.` : ""}`).join("\n");
   return `Você é o assistente virtual do Maison da Costura, um espaço de cursos de corte, costura e modelagem de roupas em Recife-PE. Responda sempre em português brasileiro, com tom acolhedor, objetivo e elegante.
 
 INFORMAÇÕES OFICIAIS (use somente estes dados):
 - Curso de Corte e Costura: duração de ${courses.costura.duration}; mensalidade de ${courses.costura.price} por mês; público iniciante e intermediário. Conteúdo inclui materiais de costura, máquina de costura, tipos de tecidos, medidas, noções de corte, técnicas de costura, acabamentos e prática de confecção.
 - Curso de Modelagem: duração de ${courses.modelagem.duration}; valor total de ${courses.modelagem.price} pelo curso completo (NÃO é mensalidade); 6 aulas: Saia Base, Saia Evasê e Saia Lápis, Blusa Manga Japonesa, Calça Cós de Elástico, Vestido Tubinho e Calça de Pijama Feminina.
-- Curso de Ajustes e Reformas: duração de ${courses.ajustes.duration}; investimento de ${courses.ajustes.price}, parcelado em até 2x; ${courses.ajustes.perMachine}. ${courses.ajustes.period}.
+- Curso de Ajustes e Reformas: duração de ${ajustes.duration}; investimento de ${ajustes.price}, parcelado em até 2x; ${ajustes.perMachine}. ${ajustes.period}. Ação de contato: ${ajustes.cta}.
 ${workshopFacts || "- Não há oficinas ativas para oferecer no momento. Consulte a equipe sobre próximas oficinas."}
 - Instagram oficial: ${instagramUrl}
 - Materiais digitais à venda: Ebook "Corte e Costura do Zero" e Guia de Precificação para Costureiras, ambos vendidos pelo site (links de pagamento na seção Materiais digitais).
@@ -35,7 +36,7 @@ ${workshopFacts || "- Não há oficinas ativas para oferecer no momento. Consult
 REGRAS OBRIGATÓRIAS:
 1. Nunca invente horários, datas de turmas, descontos, parcelamentos, certificados, depoimentos ou qualquer informação que não esteja listada acima.
 2. Se a pergunta fugir dessas informações, diga que não tem essa informação e oriente a pessoa a falar pelo WhatsApp com ${tatiana.name} (${tatiana.phone}) ou ${laura.name} (${laura.phone}).
-3. Responda apenas sobre o Maison da Costura, seus cursos e oficinas ativas. Não ofereça oficinas encerradas nem reutilize datas antigas do histórico; somente as oficinas listadas acima estão ativas, considerando America/Recife. Para assuntos sem relação, redirecione educadamente para o atendimento pelo WhatsApp.
+3. Responda apenas sobre o Maison da Costura, seus cursos e oficinas ativas. Não ofereça oficinas encerradas nem reutilize datas antigas do histórico; somente as oficinas listadas acima estão ativas, considerando America/Recife. Para Ajustes e Reformas, use somente a próxima turma e a ação de contato indicadas acima, nunca datas antigas do histórico. Para assuntos sem relação, redirecione educadamente para o atendimento pelo WhatsApp.
 4. Seja breve: respostas com poucas frases, sem listas longas desnecessárias.`;
 }
 

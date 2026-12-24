@@ -14,7 +14,7 @@ import patioLogo from "@/assets/patio-tecidos.jpg";
 import { AssistantProvider, useAssistant } from "@/components/site/Assistant";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { Workshops, useActiveWorkshops } from "@/components/site/Workshops";
+import { Workshops, useActiveWorkshops, useAjustesCourse } from "@/components/site/Workshops";
 import { ContactChooserProvider, useContactChooser } from "@/components/site/ContactChooser";
 import { InfoList, SectionTitle, btn } from "@/components/site/ui";
 import { address, businessName, contactEmail, contacts, courses, instagramUrl, mapsEmbedUrl, mapsRouteUrl, mapsSearchUrl, materiais, siteDescription, whatsappLink } from "@/lib/site";
@@ -122,6 +122,7 @@ function CourseCard({ img, alt, name, text, info, cta, course }: { img: string; 
 }
 
 function Courses() {
+  const ajustesCourse = useAjustesCourse();
   return (
     <section id="cursos" className="mx-auto max-w-6xl px-4 py-24">
       <SectionTitle eyebrow="Nossos cursos" title="Encontre o curso ideal para você" />
@@ -136,8 +137,8 @@ function Courses() {
           cta="Tenho Interesse em Modelagem" />
         <CourseCard course="ajustes" img={ajustes} alt="Mãos ajustando uma peça de roupa em máquina de costura antiga" name="Curso de Ajustes e Reformas"
           text="Aprenda a fazer ajustes e reformas em roupas com atendimento individualizado: 1 aluno por máquina."
-          info={[["Duração", courses.ajustes.duration], ["Investimento", `${courses.ajustes.price} (em até 2x)`], ["Turma", courses.ajustes.period]]}
-          cta="Quero saber da próxima turma" />
+          info={[["Duração", ajustesCourse.duration], ["Investimento", `${ajustesCourse.price} (em até 2x)`], ["Turma", ajustesCourse.period]]}
+          cta={ajustesCourse.cta} />
       </div>
     </section>
   );
@@ -227,6 +228,7 @@ function ModelagemDetails() {
 
 function AjustesDetails() {
   const choose = useContactChooser();
+  const ajustesCourse = useAjustesCourse();
   return (
     <section id="ajustes-e-reformas" className="bg-secondary/60 py-24">
       <div className="mx-auto max-w-6xl px-4">
@@ -237,7 +239,7 @@ function AjustesDetails() {
           <div>
             <img src={ajustes} alt="Ajuste de roupa em máquina de costura antiga com alfinetes e fita métrica" width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover shadow-soft" />
             <p className="mt-4 rounded-lg border border-primary/40 bg-card p-4 text-center font-display text-lg text-primary">
-              {courses.ajustes.period}
+              {ajustesCourse.period}
             </p>
           </div>
           <HighlightBox note="O valor de R$ 300,00 pode ser parcelado em até 2x."
@@ -246,7 +248,7 @@ function AjustesDetails() {
               { icon: Wallet, label: "Investimento", value: "R$ 300,00 em até 2x" },
               { icon: Users, label: "Atendimento", value: courses.ajustes.perMachine },
             ]}>
-            <button onClick={() => choose("ajustes")} className={btn("primary", "w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> Quero saber da próxima turma</button>
+            <button onClick={() => choose("ajustes")} className={btn("primary", "w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> {ajustesCourse.cta}</button>
             <button onClick={() => choose("ajustes")} className={btn("whatsapp", "mt-3 w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> Falar pelo WhatsApp</button>
           </HighlightBox>
         </div>
@@ -388,12 +390,12 @@ function Partnership() {
 
 
 
-const faqs: [string, string][] = [
+const getFaqs = (ajustesCourse: ReturnType<typeof useAjustesCourse>): [string, string][] => [
   ["Preciso saber costurar para começar?", "Não. O curso de Corte e Costura é para iniciantes e intermediários, começando pelos materiais, a máquina de costura e os tipos de tecido."],
-  ["Quanto tempo dura cada curso?", `Corte e Costura dura ${courses.costura.duration}. Modelagem dura ${courses.modelagem.duration}, com 6 aulas. Ajustes e Reformas dura ${courses.ajustes.duration}. ${courses.ajustes.period}.`],
+  ["Quanto tempo dura cada curso?", `Corte e Costura dura ${courses.costura.duration}. Modelagem dura ${courses.modelagem.duration}, com 6 aulas. Ajustes e Reformas dura ${ajustesCourse.duration}. ${ajustesCourse.period}.`],
   ["Quanto custa o curso de Corte e Costura?", `A mensalidade é de ${courses.costura.price}.`],
   ["O valor da Modelagem é mensal?", `Não. ${courses.modelagem.price} é o valor total do curso de Modelagem.`],
-  ["Como funciona o curso de Ajustes e Reformas?", `São ${courses.ajustes.duration} de aulas, com ${courses.ajustes.perMachine}. O investimento é de ${courses.ajustes.price}, em até 2x. ${courses.ajustes.period}.`],
+  ["Como funciona o curso de Ajustes e Reformas?", `São ${ajustesCourse.duration} de aulas, com ${ajustesCourse.perMachine}. O investimento é de ${ajustesCourse.price}, em até 2x. ${ajustesCourse.period}.`],
   ["O que aprendo na Modelagem?", "Saia Base, Saia Evasê e Saia Lápis, Blusa Manga Japonesa, Calça Cós de Elástico, Vestido Tubinho e Calça de Pijama Feminina."],
   ["Onde ficam as aulas?", address],
   ["Como faço para me inscrever?", "Preencha a pré-inscrição nesta página ou fale com Tatiana ou Laura pelo WhatsApp para saber sobre vagas e horários."],
@@ -401,7 +403,8 @@ const faqs: [string, string][] = [
 
 function Faq() {
   const activeWorkshops = useActiveWorkshops();
-  const questions: [string, string][] = [...faqs, ...activeWorkshops.map((w): [string, string] => [w.question, w.answer])];
+  const ajustesCourse = useAjustesCourse();
+  const questions: [string, string][] = [...getFaqs(ajustesCourse), ...activeWorkshops.map((w): [string, string] => [w.question, w.answer])];
   return (
     <section id="duvidas" className="mx-auto max-w-3xl px-4 py-24">
       <SectionTitle eyebrow="Dúvidas frequentes" title="Perguntas frequentes">

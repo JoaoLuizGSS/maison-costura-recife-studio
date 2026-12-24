@@ -16,8 +16,9 @@ describe("assistant system prompt", () => {
 
   it("states the Ajustes e Reformas course facts", () => {
     expect(prompt).toContain("Ajustes e Reformas");
-    expect(prompt).toContain("15 dias");
-    expect(prompt).toContain("Próxima turma: consulte a equipe");
+    expect(prompt).toContain("Ajustes e Reformas: duração de 3 meses");
+    expect(prompt).toContain("Próxima turma: 09/01/2027");
+    expect(prompt).toContain("Ação de contato: Garantir Vaga");
     expect(prompt).toContain("2x");
     expect(prompt).toContain("1 aluno por máquina");
   });

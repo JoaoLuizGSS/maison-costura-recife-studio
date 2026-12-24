@@ -48,13 +48,24 @@ export const courses = {
   costura: { duration: "3 meses", price: "R$ 300,00", priceLabel: "Mensalidade" },
   modelagem: { duration: "1 mês e meio", price: "R$ 600,00", priceLabel: "Valor total do curso" },
   ajustes: {
-    duration: "15 dias",
+    duration: "3 meses",
     price: "R$ 300,00",
     priceLabel: "Investimento (em até 2x)",
-    period: "Próxima turma: consulte a equipe",
     perMachine: "1 aluno por máquina",
   },
 };
+
+export const ajustesExpiresAt = "2027-01-10T00:00:00-03:00";
+
+/** Keep the announced class throughout January 9 in America/Recife. */
+export function getAjustesCourse(now: Date = new Date()) {
+  const announced = now.getTime() < Date.parse(ajustesExpiresAt);
+  return {
+    ...courses.ajustes,
+    period: announced ? "Próxima turma: 09/01/2027" : "Próxima turma: consulte a equipe",
+    cta: announced ? "Garantir Vaga" : "Quero saber da próxima turma",
+  };
+}
 
 export const workshops = [
   {
@@ -68,9 +79,10 @@ export const workshops = [
     price: "R$ 300,00",
     payment: "Pix ou cartão em até 2x",
     group: "1 aluno por máquina",
-    badge: "Vagas limitadas",
+    badge: "Restam 2 vagas",
+    age: "de 7 a 15 anos",
     question: "Tem oficina para crianças?",
-    answer: "Sim. A próxima turma da Oficina de Corte e Costura Infantil é de 18/01 a 22/01/2027, das 13h às 16h, por R$ 300,00. Consulte a equipe sobre a idade indicada.",
+    answer: "Sim. A próxima turma da Oficina de Corte e Costura Infantil é de 18/01 a 22/01/2027, das 13h às 16h, por R$ 300,00. É para crianças e adolescentes de 7 a 15 anos.",
   },
   {
     id: "crepagem" as const,
@@ -84,6 +96,7 @@ export const workshops = [
     payment: "Pix, cartão à vista ou em até 2x",
     group: "Turma de 8 vagas",
     badge: null,
+    age: null,
     question: "O que é a oficina de crepagem?",
     answer: "É uma oficina de modelagem tridimensional, no dia 25/01/2027, das 8h às 12h, por R$ 120,00, com material incluso.",
   },

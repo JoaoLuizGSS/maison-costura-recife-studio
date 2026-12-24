@@ -26,8 +26,7 @@ describe("site info", () => {
   it("Ajustes e Reformas keeps its price and duration and directs to the next class", () => {
     expect(courses.ajustes.price).toBe("R$ 300,00");
     expect(courses.ajustes.priceLabel).toContain("2x");
-    expect(courses.ajustes.duration).toBe("15 dias");
-    expect(courses.ajustes.period).toBe("Próxima turma: consulte a equipe");
+    expect(courses.ajustes.duration).toBe("3 meses");
     expect(courses.ajustes.perMachine).toBe("1 aluno por máquina");
     expect(courses.ajustes).not.toHaveProperty("schedule");
     expect(courses.ajustes).not.toHaveProperty("spots");
