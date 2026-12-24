@@ -23,13 +23,14 @@ describe("site info", () => {
     expect(courses.modelagem.price).toBe("R$ 600,00");
     expect(courses.modelagem.priceLabel).toBe("Valor total do curso");
   });
-  it("Ajustes e Reformas costs R$ 300,00 in up to 2 installments, 07/12 to 18/12, 18h-21h, 3 spots left", () => {
+  it("Ajustes e Reformas keeps its price and duration and directs to the next class", () => {
     expect(courses.ajustes.price).toBe("R$ 300,00");
     expect(courses.ajustes.priceLabel).toContain("2x");
     expect(courses.ajustes.duration).toBe("15 dias");
-    expect(courses.ajustes.period).toBe("07/12 a 18/12");
-    expect(courses.ajustes.schedule).toBe("Das 18h às 21h");
-    expect(courses.ajustes.spots).toContain("3 vagas");
+    expect(courses.ajustes.period).toBe("Próxima turma: consulte a equipe");
+    expect(courses.ajustes.perMachine).toBe("1 aluno por máquina");
+    expect(courses.ajustes).not.toHaveProperty("schedule");
+    expect(courses.ajustes).not.toHaveProperty("spots");
   });
   it("digital products use the official Kiwify payment links", () => {
     const ebook = materiais.find((m) => m.id === "ebook-corte-costura")!;

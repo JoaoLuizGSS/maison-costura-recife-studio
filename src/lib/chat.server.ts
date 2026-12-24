@@ -2,7 +2,7 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
-import { address, contacts, courses } from "@/lib/site";
+import { address, contacts, courses, getActiveWorkshops, instagramUrl } from "@/lib/site";
 import {
   createLovableAiGatewayProvider,
   getLovableAiGatewayRunId,
@@ -13,15 +13,19 @@ const GATEWAY_BASE_URL = "https://ai.gateway.lovable.dev/v1";
 const CHAT_MODEL = "google/gemini-3.1-flash-lite";
 const DEFAULT_THREAD_TITLE = "Nova conversa";
 
-export function buildSystemPrompt(): string {
+export function buildSystemPrompt(now: Date = new Date()): string {
   const tatiana = contacts.find((c) => c.id === "tatiana")!;
   const laura = contacts.find((c) => c.id === "laura")!;
+  const activeWorkshops = getActiveWorkshops(now);
+  const workshopFacts = activeWorkshops.map((w) => `- ${w.name}: ${w.description} Data: ${w.date}; horário: ${w.schedule}; investimento: ${w.price}; pagamento: ${w.payment}; ${w.group}.${w.badge ? ` ${w.badge}.` : ""}${w.id === "infantil" ? " Consulte a equipe sobre a idade indicada." : ""}`).join("\n");
   return `Você é o assistente virtual do Maison da Costura, um espaço de cursos de corte, costura e modelagem de roupas em Recife-PE. Responda sempre em português brasileiro, com tom acolhedor, objetivo e elegante.
 
 INFORMAÇÕES OFICIAIS (use somente estes dados):
 - Curso de Corte e Costura: duração de ${courses.costura.duration}; mensalidade de ${courses.costura.price} por mês; público iniciante e intermediário. Conteúdo inclui materiais de costura, máquina de costura, tipos de tecidos, medidas, noções de corte, técnicas de costura, acabamentos e prática de confecção.
 - Curso de Modelagem: duração de ${courses.modelagem.duration}; valor total de ${courses.modelagem.price} pelo curso completo (NÃO é mensalidade); 6 aulas: Saia Base, Saia Evasê e Saia Lápis, Blusa Manga Japonesa, Calça Cós de Elástico, Vestido Tubinho e Calça de Pijama Feminina.
-- Curso de Ajustes e Reformas: duração de ${courses.ajustes.duration}, de ${courses.ajustes.period}, ${courses.ajustes.schedule.toLowerCase()}; investimento de ${courses.ajustes.price}, parcelado em até 2x; 1 aluno por máquina; restam apenas 3 vagas.
+- Curso de Ajustes e Reformas: duração de ${courses.ajustes.duration}; investimento de ${courses.ajustes.price}, parcelado em até 2x; ${courses.ajustes.perMachine}. ${courses.ajustes.period}.
+${workshopFacts || "- Não há oficinas ativas para oferecer no momento. Consulte a equipe sobre próximas oficinas."}
+- Instagram oficial: ${instagramUrl}
 - Materiais digitais à venda: Ebook "Corte e Costura do Zero" e Guia de Precificação para Costureiras, ambos vendidos pelo site (links de pagamento na seção Materiais digitais).
 - Endereço: ${address}
 - Atendimento pelo WhatsApp: ${tatiana.name} ${tatiana.phone} e ${laura.name} ${laura.phone}.
@@ -31,7 +35,7 @@ INFORMAÇÕES OFICIAIS (use somente estes dados):
 REGRAS OBRIGATÓRIAS:
 1. Nunca invente horários, datas de turmas, descontos, parcelamentos, certificados, depoimentos ou qualquer informação que não esteja listada acima.
 2. Se a pergunta fugir dessas informações, diga que não tem essa informação e oriente a pessoa a falar pelo WhatsApp com ${tatiana.name} (${tatiana.phone}) ou ${laura.name} (${laura.phone}).
-3. Responda apenas sobre o Maison da Costura e seus cursos. Para assuntos sem relação, redirecione educadamente para o atendimento pelo WhatsApp.
+3. Responda apenas sobre o Maison da Costura, seus cursos e oficinas ativas. Não ofereça oficinas encerradas nem reutilize datas antigas do histórico; somente as oficinas listadas acima estão ativas, considerando America/Recife. Para assuntos sem relação, redirecione educadamente para o atendimento pelo WhatsApp.
 4. Seja breve: respostas com poucas frases, sem listas longas desnecessárias.`;
 }
 
@@ -124,7 +128,7 @@ export async function handleChat(request: Request): Promise<Response> {
     const { error: insertError } = await supabase.from("chat_messages").insert({
       thread_id: threadId,
       role: "user",
-      parts: last.parts as unknown as Json,
+      parts: last.parts as unknown as Json[],
     });
     if (insertError) {
       console.error("Failed to persist user message:", insertError);
@@ -165,7 +169,7 @@ export async function handleChat(request: Request): Promise<Response> {
         const { error } = await supabase.from("chat_messages").insert({
           thread_id: threadId,
           role: "assistant",
-          parts: responseMessage.parts as unknown as Json,
+          parts: responseMessage.parts as unknown as Json[],
         });
         if (error) console.error("Failed to persist assistant message:", error);
         const { error: touchError } = await supabase

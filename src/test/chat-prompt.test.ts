@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSystemPrompt } from "@/lib/chat.server";
 
 describe("assistant system prompt", () => {
-  const prompt = buildSystemPrompt();
+  const prompt = buildSystemPrompt(new Date("2026-12-24T12:00:00Z"));
 
   it("states the real course prices", () => {
     expect(prompt).toContain("R$ 300,00");
@@ -17,9 +17,9 @@ describe("assistant system prompt", () => {
   it("states the Ajustes e Reformas course facts", () => {
     expect(prompt).toContain("Ajustes e Reformas");
     expect(prompt).toContain("15 dias");
-    expect(prompt).toContain("07/12 a 18/12");
+    expect(prompt).toContain("Próxima turma: consulte a equipe");
     expect(prompt).toContain("2x");
-    expect(prompt).toContain("3 vagas");
+    expect(prompt).toContain("1 aluno por máquina");
   });
 
   it("mentions the digital products", () => {

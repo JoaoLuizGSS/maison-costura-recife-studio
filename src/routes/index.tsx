@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Clock, MapPin, MessageCircle, Navigation, Scissors, Users, Wallet, BookOpen } from "lucide-react";
+import { Check, Clock, Instagram, MapPin, MessageCircle, Navigation, Scissors, Users, Wallet, BookOpen } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import costura from "@/assets/costura.jpg";
 import modelagem from "@/assets/modelagem.jpg";
@@ -14,12 +14,13 @@ import patioLogo from "@/assets/patio-tecidos.jpg";
 import { AssistantProvider, useAssistant } from "@/components/site/Assistant";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { Workshops, useActiveWorkshops } from "@/components/site/Workshops";
 import { ContactChooserProvider, useContactChooser } from "@/components/site/ContactChooser";
 import { InfoList, SectionTitle, btn } from "@/components/site/ui";
-import { address, businessName, contactEmail, contacts, courses, mapsEmbedUrl, mapsRouteUrl, mapsSearchUrl, materiais, whatsappLink } from "@/lib/site";
+import { address, businessName, contactEmail, contacts, courses, instagramUrl, mapsEmbedUrl, mapsRouteUrl, mapsSearchUrl, materiais, siteDescription, whatsappLink } from "@/lib/site";
 
 const title = "Maison da Costura | Cursos de Corte, Costura e Modelagem em Recife";
-const description = "Cursos de corte e costura e de modelagem de roupas em Santo Amaro, Recife-PE. Conheça valores, duração e fale conosco pelo WhatsApp.";
+const description = siteDescription;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,6 +44,7 @@ function Index() {
       <Header />
       <main id="conteudo">
         <Hero />
+        <Workshops />
         <Courses />
         <CosturaDetails />
         <ModelagemDetails />
@@ -80,6 +82,7 @@ function WhatsAppFab() {
 
 function Hero() {
   const { openAssistant } = useAssistant();
+  const activeWorkshops = useActiveWorkshops();
   return (
     <section id="inicio" className="relative overflow-hidden bg-ink text-ink-foreground">
       <img src={hero} alt="Ateliê de costura com máquina antiga, tecidos rosa e manequim" width={1600} height={1072} className="absolute inset-0 h-full w-full object-cover opacity-55" />
@@ -93,6 +96,7 @@ function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#cursos" className={btn("primary")}>Conhecer os Cursos</a>
+            {activeWorkshops.length > 0 && <a href="#oficinas" className={btn("light")}>Ver Oficinas de Janeiro</a>}
             <a href="#pre-inscricao" className={btn("light")}>Fazer pré-inscrição</a>
             <button type="button" onClick={openAssistant} className={btn("light")}><MessageCircle className="h-4 w-4" aria-hidden /> Tirar dúvidas</button>
           </div>
@@ -131,9 +135,9 @@ function Courses() {
           info={[["Duração", courses.modelagem.duration], ["Investimento total", `${courses.modelagem.price} (curso completo)`], ["Conteúdo", "6 aulas de modelagem"]]}
           cta="Tenho Interesse em Modelagem" />
         <CourseCard course="ajustes" img={ajustes} alt="Mãos ajustando uma peça de roupa em máquina de costura antiga" name="Curso de Ajustes e Reformas"
-          text="Aprenda a fazer ajustes e reformas em roupas, turma intensiva de dezembro com atendimento individualizado: 1 aluno por máquina."
-          info={[["Duração", courses.ajustes.duration], ["Investimento", `${courses.ajustes.price} (em até 2x)`], ["Turma", `${courses.ajustes.period}, ${courses.ajustes.schedule.toLowerCase()}`], ["Vagas", courses.ajustes.spots]]}
-          cta="Tenho Interesse em Ajustes e Reformas" />
+          text="Aprenda a fazer ajustes e reformas em roupas com atendimento individualizado: 1 aluno por máquina."
+          info={[["Duração", courses.ajustes.duration], ["Investimento", `${courses.ajustes.price} (em até 2x)`], ["Turma", courses.ajustes.period]]}
+          cta="Quero saber da próxima turma" />
       </div>
     </section>
   );
@@ -226,23 +230,23 @@ function AjustesDetails() {
   return (
     <section id="ajustes-e-reformas" className="bg-secondary/60 py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionTitle eyebrow="Ajustes e Reformas" title="Nova turma intensiva de dezembro">
+        <SectionTitle eyebrow="Ajustes e Reformas" title="Aprenda a ajustar e reformar roupas">
           Um curso rápido e prático para aprender ajustes e reformas de roupas, com atendimento individualizado: 1 aluno por máquina.
         </SectionTitle>
         <div className="grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <img src={ajustes} alt="Ajuste de roupa em máquina de costura antiga com alfinetes e fita métrica" width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover shadow-soft" />
             <p className="mt-4 rounded-lg border border-primary/40 bg-card p-4 text-center font-display text-lg text-primary">
-              {courses.ajustes.spots} — confirme a disponibilidade com a equipe.
+              {courses.ajustes.period}
             </p>
           </div>
           <HighlightBox note="O valor de R$ 300,00 pode ser parcelado em até 2x."
             items={[
-              { icon: Clock, label: "Duração", value: `${courses.ajustes.duration} (${courses.ajustes.period})` },
+              { icon: Clock, label: "Duração", value: courses.ajustes.duration },
               { icon: Wallet, label: "Investimento", value: "R$ 300,00 em até 2x" },
-              { icon: Users, label: "Horário", value: `${courses.ajustes.schedule} · ${courses.ajustes.perMachine}` },
+              { icon: Users, label: "Atendimento", value: courses.ajustes.perMachine },
             ]}>
-            <button onClick={() => choose("ajustes")} className={btn("primary", "w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> Consultar disponibilidade</button>
+            <button onClick={() => choose("ajustes")} className={btn("primary", "w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> Quero saber da próxima turma</button>
             <button onClick={() => choose("ajustes")} className={btn("whatsapp", "mt-3 w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> Falar pelo WhatsApp</button>
           </HighlightBox>
         </div>
@@ -386,23 +390,25 @@ function Partnership() {
 
 const faqs: [string, string][] = [
   ["Preciso saber costurar para começar?", "Não. O curso de Corte e Costura é para iniciantes e intermediários, começando pelos materiais, a máquina de costura e os tipos de tecido."],
-  ["Quanto tempo dura cada curso?", `Corte e Costura dura ${courses.costura.duration}. Modelagem dura ${courses.modelagem.duration}, com 6 aulas. Ajustes e Reformas dura ${courses.ajustes.duration}, de ${courses.ajustes.period}.`],
+  ["Quanto tempo dura cada curso?", `Corte e Costura dura ${courses.costura.duration}. Modelagem dura ${courses.modelagem.duration}, com 6 aulas. Ajustes e Reformas dura ${courses.ajustes.duration}. ${courses.ajustes.period}.`],
   ["Quanto custa o curso de Corte e Costura?", `A mensalidade é de ${courses.costura.price}.`],
   ["O valor da Modelagem é mensal?", `Não. ${courses.modelagem.price} é o valor total do curso de Modelagem.`],
-  ["Como funciona o curso de Ajustes e Reformas?", `São ${courses.ajustes.duration} de aulas, de ${courses.ajustes.period}, ${courses.ajustes.schedule.toLowerCase()}, com 1 aluno por máquina. O investimento é de ${courses.ajustes.price}, em até 2x. ${courses.ajustes.spots}.`],
+  ["Como funciona o curso de Ajustes e Reformas?", `São ${courses.ajustes.duration} de aulas, com ${courses.ajustes.perMachine}. O investimento é de ${courses.ajustes.price}, em até 2x. ${courses.ajustes.period}.`],
   ["O que aprendo na Modelagem?", "Saia Base, Saia Evasê e Saia Lápis, Blusa Manga Japonesa, Calça Cós de Elástico, Vestido Tubinho e Calça de Pijama Feminina."],
   ["Onde ficam as aulas?", address],
   ["Como faço para me inscrever?", "Preencha a pré-inscrição nesta página ou fale com Tatiana ou Laura pelo WhatsApp para saber sobre vagas e horários."],
 ];
 
 function Faq() {
+  const activeWorkshops = useActiveWorkshops();
+  const questions: [string, string][] = [...faqs, ...activeWorkshops.map((w): [string, string] => [w.question, w.answer])];
   return (
     <section id="duvidas" className="mx-auto max-w-3xl px-4 py-24">
       <SectionTitle eyebrow="Dúvidas frequentes" title="Perguntas frequentes">
         Respostas rápidas sobre os cursos do Maison da Costura.
       </SectionTitle>
       <div className="mt-10 divide-y divide-border rounded-2xl border border-border bg-card">
-        {faqs.map(([q, a]) => (
+        {questions.map(([q, a]) => (
           <details key={q} className="group px-5 py-4">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg">
               {q}
@@ -476,6 +482,11 @@ function Contact() {
           <p className="font-medium">{businessName}</p>
           <p className="mt-1 text-muted-foreground">{address}</p>
           <a href={`mailto:${contactEmail}`} className="mt-2 inline-block text-primary underline underline-offset-4">{contactEmail}</a>
+          <div className="mt-4">
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Maison da Costura no Instagram (abre em nova aba)" className="inline-flex items-center gap-2 text-primary underline underline-offset-4">
+              <Instagram className="h-5 w-5 shrink-0" aria-hidden /> Instagram
+            </a>
+          </div>
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           {contacts.map((c) => (

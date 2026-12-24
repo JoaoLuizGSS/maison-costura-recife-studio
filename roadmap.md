@@ -14,3 +14,8 @@
 - [ ] Confirmar no Tally: aceite obrigatório do responsável, nome do responsável para menores, inclusão de Ajustes e Reformas; manter data de nascimento porque os cursos aceitam alunos a partir de 8 anos e manter e-mail porque a equipe responde por e-mail e WhatsApp.
 - [ ] Confirmar origem/licença das imagens e autorização de uso das fotos e marcas de terceiros.
 - [ ] Publicar no Lovable e sincronizar a hospedagem externa após a revisão.
+
+## Atualização para janeiro de 2027 (somente prévia)
+- [x] Adicionar oficinas, contatos e ocultação automática em Recife.
+- [x] Atualizar Ajustes, FAQ, assistente, Instagram e descrição de busca sem alterar formulário ou demais conteúdos.
+- [x] Testar datas, mensagens, links e visual no celular; buscar referências antigas. Não publicar.

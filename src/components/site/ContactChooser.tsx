@@ -1,14 +1,14 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { MessageCircle } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { contacts, courseNames, whatsappLink, type CourseId } from "@/lib/site";
+import { contacts, contactSubjectName, whatsappLink, type ContactSubject } from "@/lib/site";
 
-const Ctx = createContext<(course?: CourseId) => void>(() => {});
+const Ctx = createContext<(course?: ContactSubject) => void>(() => {});
 export const useContactChooser = () => useContext(Ctx);
 
 export function ContactChooserProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [course, setCourse] = useState<CourseId | undefined>();
+  const [course, setCourse] = useState<ContactSubject | undefined>();
   return (
     <Ctx.Provider value={(c) => { setCourse(c); setOpen(true); }}>
       {children}
@@ -17,7 +17,7 @@ export function ContactChooserProvider({ children }: { children: ReactNode }) {
           <DialogHeader>
             <DialogTitle className="font-display text-2xl">Com quem deseja falar?</DialogTitle>
             <DialogDescription id="contact-chooser-description">
-              {course ? `Escolha uma atendente para saber mais sobre o curso de ${courseNames[course]}.` : "Escolha uma atendente para conversar pelo WhatsApp."}
+              {course ? `Escolha uma atendente para saber mais sobre ${contactSubjectName(course)}.` : "Escolha uma atendente para conversar pelo WhatsApp."}
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-3 sm:grid-cols-2">

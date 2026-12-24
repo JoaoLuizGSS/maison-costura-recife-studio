@@ -7,9 +7,11 @@ import { useSession } from "@/hooks/use-session";
 import { supabase } from "@/integrations/supabase/client";
 import { btn } from "./ui";
 import { useAssistant } from "./Assistant";
+import { useActiveWorkshops } from "./Workshops";
 
 export const navLinks = [
   ["/#inicio", "Início"],
+  ["/#oficinas", "Oficinas"],
   ["/#cursos", "Nossos Cursos"],
   ["/#corte-e-costura", "Corte e Costura"],
   ["/#modelagem", "Modelagem"],
@@ -23,6 +25,8 @@ export const navLinks = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const activeWorkshops = useActiveWorkshops();
+  const links = navLinks.filter(([href]) => href !== "/#oficinas" || activeWorkshops.length > 0);
   const { session } = useSession();
   const navigate = useNavigate();
   const { openAssistant } = useAssistant();
@@ -43,7 +47,7 @@ export function Header() {
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex gap-5 text-sm">
-            {navLinks.map(([href, label]) => (
+            {links.map(([href, label]) => (
               <li key={href}><a href={href} className="transition-colors hover:text-primary">{label}</a></li>
             ))}
           </ul>
@@ -65,7 +69,7 @@ export function Header() {
       {open && (
         <nav aria-label="Menu móvel" className="border-t border-border bg-background lg:hidden">
           <ul className="flex flex-col px-4 py-3">
-            {navLinks.map(([href, label]) => (
+            {links.map(([href, label]) => (
               <li key={href}><a href={href} onClick={() => setOpen(false)} className="block py-2.5 font-display text-lg">{label}</a></li>
             ))}
             <li className="pt-3">

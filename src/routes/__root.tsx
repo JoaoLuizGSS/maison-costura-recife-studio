@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { CookieBanner } from "@/components/site/CookieBanner";
+import { WorkshopsProvider } from "@/components/site/Workshops";
+import { siteDescription } from "@/lib/site";
 
 const consentDefaults = String.raw`window.dataLayer = window.dataLayer || [];
 function gtag() {
@@ -123,12 +125,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: () => ({ now: new Date().toISOString() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Maison da Costura" },
-      { name: "description", content: "Cursos de corte, costura e modelagem em Recife-PE." },
+      { name: "description", content: siteDescription },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -163,6 +166,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { now } = Route.useLoaderData();
   const router = useRouter();
 
   useEffect(() => {
@@ -179,7 +183,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <WorkshopsProvider initialNow={now}><Outlet /></WorkshopsProvider>
       <CookieBanner />
     </QueryClientProvider>
   );

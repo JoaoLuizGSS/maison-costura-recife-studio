@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin } from "lucide-react";
+import { Instagram, Mail, MapPin } from "lucide-react";
 import logoSrc from "@/assets/logo.png";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/components/site/CookieBanner";
-import { address, businessName, contactEmail, contacts, mapsSearchUrl, whatsappLink } from "@/lib/site";
+import { address, businessName, contactEmail, contacts, instagramUrl, mapsSearchUrl, whatsappLink } from "@/lib/site";
+import { useActiveWorkshops } from "./Workshops";
 
 export function Footer() {
+  const activeWorkshops = useActiveWorkshops();
   return (
     <footer className="bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-5">
@@ -15,6 +17,7 @@ export function Footer() {
         <div>
           <h3 className="mb-3 text-lg">Cursos</h3>
           <ul className="space-y-2 text-sm text-ink-foreground/80">
+            {activeWorkshops.length > 0 && <li><a className="hover:text-blush" href="/#oficinas">Oficinas</a></li>}
             <li><a className="hover:text-blush" href="/#corte-e-costura">Corte e Costura</a></li>
             <li><a className="hover:text-blush" href="/#modelagem">Modelagem</a></li>
             <li><a className="hover:text-blush" href="/#ajustes-e-reformas">Ajustes e Reformas</a></li>
@@ -30,6 +33,9 @@ export function Footer() {
           </ul>
           <a href={`mailto:${contactEmail}`} className="mt-4 inline-flex items-start gap-2 text-sm text-blush underline-offset-4 hover:underline">
             <Mail className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {contactEmail}
+          </a>
+          <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Maison da Costura no Instagram (abre em nova aba)" className="mt-4 inline-flex items-center gap-2 text-sm text-blush hover:underline">
+            <Instagram className="h-4 w-4 shrink-0" aria-hidden /> Instagram
           </a>
         </div>
         <div>

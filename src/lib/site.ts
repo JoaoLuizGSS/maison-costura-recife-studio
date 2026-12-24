@@ -1,5 +1,7 @@
 export type ContactId = "tatiana" | "laura";
 export type CourseId = "costura" | "modelagem" | "ajustes";
+export type WorkshopId = "infantil" | "crepagem";
+export type ContactSubject = CourseId | WorkshopId;
 
 export const contacts = [
   { id: "tatiana" as const, name: "Tatiana", phone: "(81) 99132-4803", wa: "5581991324803" },
@@ -12,21 +14,27 @@ export const courseNames: Record<CourseId, string> = {
   ajustes: "Ajustes e Reformas",
 };
 
-export function whatsappMessage(contact: ContactId, course?: CourseId) {
+export function whatsappMessage(contact: ContactId, course?: ContactSubject) {
   const c = contacts.find((x) => x.id === contact)!;
+  if (course === "infantil" || course === "crepagem") {
+    const workshop = workshops.find((w) => w.id === course)!;
+    return `Olá, ${c.name}! Tenho interesse na ${workshop.name} do Maison da Costura, de ${workshop.date}. Gostaria de receber mais informações.`;
+  }
   if (course) {
     return `Olá, ${c.name}! Tenho interesse no curso de ${courseNames[course]} do Maison da Costura. Gostaria de receber mais informações.`;
   }
   return `Olá, ${c.name}! Encontrei o site do Maison da Costura e gostaria de receber informações sobre os cursos.`;
 }
 
-export function whatsappLink(contact: ContactId, course?: CourseId) {
+export function whatsappLink(contact: ContactId, course?: ContactSubject) {
   const c = contacts.find((x) => x.id === contact)!;
   return `https://wa.me/${c.wa}?text=${encodeURIComponent(whatsappMessage(contact, course))}`;
 }
 
 export const businessName = "Maison da Costura";
 export const contactEmail = "contato@maisondacostura.com.br";
+export const instagramUrl = "https://www.instagram.com/maisondacosturarecife/";
+export const siteDescription = "Cursos e oficinas de corte, costura e modelagem em Santo Amaro, Recife-PE. Veja datas e valores e faça sua pré-inscrição.";
 
 export const address =
   "Av. Visconde de Suassuna, 337, Santo Amaro. Recife-PE.";
@@ -43,12 +51,59 @@ export const courses = {
     duration: "15 dias",
     price: "R$ 300,00",
     priceLabel: "Investimento (em até 2x)",
-    period: "07/12 a 18/12",
-    schedule: "Das 18h às 21h",
-    spots: "Restam apenas 3 vagas",
+    period: "Próxima turma: consulte a equipe",
     perMachine: "1 aluno por máquina",
   },
 };
+
+export const workshops = [
+  {
+    id: "infantil" as const,
+    name: "Oficina de Corte e Costura Infantil (3ª turma extra)",
+    description: "Uma semana para as crianças aprenderem, criarem e descobrirem o mundo da costura de forma prática e divertida.",
+    date: "18/01 a 22/01/2027",
+    endDate: "2027-01-22",
+    expiresAt: "2027-01-23T00:00:00-03:00",
+    schedule: "13h às 16h",
+    price: "R$ 300,00",
+    payment: "Pix ou cartão em até 2x",
+    group: "1 aluno por máquina",
+    badge: "Vagas limitadas",
+    question: "Tem oficina para crianças?",
+    answer: "Sim. A próxima turma da Oficina de Corte e Costura Infantil é de 18/01 a 22/01/2027, das 13h às 16h, por R$ 300,00. Consulte a equipe sobre a idade indicada.",
+  },
+  {
+    id: "crepagem" as const,
+    name: "Oficina de Modelagem Tridimensional em Crepagem",
+    description: "Aprenda uma técnica especial de modelagem e explore novas possibilidades na criação de roupas.",
+    date: "25/01/2027",
+    endDate: "2027-01-25",
+    expiresAt: "2027-01-26T00:00:00-03:00",
+    schedule: "8h às 12h (4 horas)",
+    price: "R$ 120,00, com material incluso",
+    payment: "Pix, cartão à vista ou em até 2x",
+    group: "Turma de 8 vagas",
+    badge: null,
+    question: "O que é a oficina de crepagem?",
+    answer: "É uma oficina de modelagem tridimensional, no dia 25/01/2027, das 8h às 12h, por R$ 120,00, com material incluso.",
+  },
+];
+
+/** Calendar-day cutoff in America/Recife, independent of the visitor's timezone. */
+export function getActiveWorkshops(now: Date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Recife", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const date = `${part("year")}-${part("month")}-${part("day")}`;
+  return workshops.filter((workshop) => date <= workshop.endDate);
+}
+
+export function contactSubjectName(subject: ContactSubject) {
+  return subject === "infantil" || subject === "crepagem"
+    ? workshops.find((w) => w.id === subject)!.name
+    : `curso de ${courseNames[subject]}`;
+}
 
 export const materiais = [
   {
