@@ -19,7 +19,11 @@ describe("assistant system prompt", () => {
     expect(prompt).toContain("Ajustes e Reformas: duração de 3 meses");
     expect(prompt).toContain("Próxima turma: 09/01/2027");
     expect(prompt).toContain("Ação de contato: Garantir Vaga");
-    expect(prompt).toContain("2x");
+    expect(prompt).toContain("mensalidade de R$ 300,00 por mês; total do curso de R$ 900,00 (3 meses)");
+    const ajustesFacts = prompt.split("\n").find((line) => line.startsWith("- Curso de Ajustes e Reformas:"))!;
+    expect(ajustesFacts).not.toContain("parcelado em até 2x");
+    expect(ajustesFacts).not.toContain("investimento de R$ 300,00");
+    expect(ajustesFacts).toContain("Não apresentar a mensalidade como valor total nem oferecer parcelamento em 2x");
     expect(prompt).toContain("1 aluno por máquina");
   });
 

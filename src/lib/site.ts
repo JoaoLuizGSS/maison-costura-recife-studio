@@ -50,7 +50,8 @@ export const courses = {
   ajustes: {
     duration: "3 meses",
     price: "R$ 300,00",
-    priceLabel: "Investimento (em até 2x)",
+    priceLabel: "Mensalidade",
+    totalPrice: "R$ 900,00",
     perMachine: "1 aluno por máquina",
   },
 };

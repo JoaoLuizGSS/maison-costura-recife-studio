@@ -137,7 +137,7 @@ function Courses() {
           cta="Tenho Interesse em Modelagem" />
         <CourseCard course="ajustes" img={ajustes} alt="Mãos ajustando uma peça de roupa em máquina de costura antiga" name="Curso de Ajustes e Reformas"
           text="Aprenda a fazer ajustes e reformas em roupas com atendimento individualizado: 1 aluno por máquina."
-          info={[["Duração", ajustesCourse.duration], ["Investimento", `${ajustesCourse.price} (em até 2x)`], ["Turma", ajustesCourse.period]]}
+          info={[["Duração", ajustesCourse.duration], [ajustesCourse.priceLabel, `${ajustesCourse.price} por mês`], ["Turma", ajustesCourse.period]]}
           cta={ajustesCourse.cta} />
       </div>
     </section>
@@ -242,10 +242,11 @@ function AjustesDetails() {
               {ajustesCourse.period}
             </p>
           </div>
-          <HighlightBox note="O valor de R$ 300,00 pode ser parcelado em até 2x."
+          <HighlightBox note={`A mensalidade é de ${ajustesCourse.price} por mês. O total do curso é de ${ajustesCourse.totalPrice} (${ajustesCourse.duration}).`}
             items={[
               { icon: Clock, label: "Duração", value: courses.ajustes.duration },
-              { icon: Wallet, label: "Investimento", value: "R$ 300,00 em até 2x" },
+              { icon: Wallet, label: ajustesCourse.priceLabel, value: `${ajustesCourse.price} por mês` },
+              { icon: Wallet, label: "Total do curso", value: `${ajustesCourse.totalPrice} (${ajustesCourse.duration})` },
               { icon: Users, label: "Atendimento", value: courses.ajustes.perMachine },
             ]}>
             <button onClick={() => choose("ajustes")} className={btn("primary", "w-full")}><MessageCircle className="h-4 w-4" aria-hidden /> {ajustesCourse.cta}</button>
@@ -395,7 +396,7 @@ const getFaqs = (ajustesCourse: ReturnType<typeof useAjustesCourse>): [string, s
   ["Quanto tempo dura cada curso?", `Corte e Costura dura ${courses.costura.duration}. Modelagem dura ${courses.modelagem.duration}, com 6 aulas. Ajustes e Reformas dura ${ajustesCourse.duration}. ${ajustesCourse.period}.`],
   ["Quanto custa o curso de Corte e Costura?", `A mensalidade é de ${courses.costura.price}.`],
   ["O valor da Modelagem é mensal?", `Não. ${courses.modelagem.price} é o valor total do curso de Modelagem.`],
-  ["Como funciona o curso de Ajustes e Reformas?", `São ${ajustesCourse.duration} de aulas, com ${ajustesCourse.perMachine}. O investimento é de ${ajustesCourse.price}, em até 2x. ${ajustesCourse.period}.`],
+  ["Como funciona o curso de Ajustes e Reformas?", `São ${ajustesCourse.duration} de aulas, com ${ajustesCourse.perMachine}. A mensalidade é de ${ajustesCourse.price} por mês. O total do curso é de ${ajustesCourse.totalPrice} (${ajustesCourse.duration}). ${ajustesCourse.period}.`],
   ["O que aprendo na Modelagem?", "Saia Base, Saia Evasê e Saia Lápis, Blusa Manga Japonesa, Calça Cós de Elástico, Vestido Tubinho e Calça de Pijama Feminina."],
   ["Onde ficam as aulas?", address],
   ["Como faço para me inscrever?", "Preencha a pré-inscrição nesta página ou fale com Tatiana ou Laura pelo WhatsApp para saber sobre vagas e horários."],

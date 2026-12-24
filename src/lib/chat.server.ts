@@ -24,7 +24,7 @@ export function buildSystemPrompt(now: Date = new Date()): string {
 INFORMAÇÕES OFICIAIS (use somente estes dados):
 - Curso de Corte e Costura: duração de ${courses.costura.duration}; mensalidade de ${courses.costura.price} por mês; público iniciante e intermediário. Conteúdo inclui materiais de costura, máquina de costura, tipos de tecidos, medidas, noções de corte, técnicas de costura, acabamentos e prática de confecção.
 - Curso de Modelagem: duração de ${courses.modelagem.duration}; valor total de ${courses.modelagem.price} pelo curso completo (NÃO é mensalidade); 6 aulas: Saia Base, Saia Evasê e Saia Lápis, Blusa Manga Japonesa, Calça Cós de Elástico, Vestido Tubinho e Calça de Pijama Feminina.
-- Curso de Ajustes e Reformas: duração de ${ajustes.duration}; investimento de ${ajustes.price}, parcelado em até 2x; ${ajustes.perMachine}. ${ajustes.period}. Ação de contato: ${ajustes.cta}.
+- Curso de Ajustes e Reformas: duração de ${ajustes.duration}; mensalidade de ${ajustes.price} por mês; total do curso de ${ajustes.totalPrice} (${ajustes.duration}); ${ajustes.perMachine}. ${ajustes.period}. Ação de contato: ${ajustes.cta}. Não apresentar a mensalidade como valor total nem oferecer parcelamento em 2x para este curso, mesmo que o histórico diga o contrário.
 ${workshopFacts || "- Não há oficinas ativas para oferecer no momento. Consulte a equipe sobre próximas oficinas."}
 - Instagram oficial: ${instagramUrl}
 - Materiais digitais à venda: Ebook "Corte e Costura do Zero" e Guia de Precificação para Costureiras, ambos vendidos pelo site (links de pagamento na seção Materiais digitais).

@@ -42,6 +42,7 @@ describe("January workshops in America/Recife", () => {
     const workshop = getActiveWorkshops(new Date("2026-12-24T12:00:00Z")).find((w) => w.id === "infantil")!;
     expect(workshop.age).toBe("de 7 a 15 anos");
     expect(workshop.badge).toBe("Restam 2 vagas");
+    expect(workshop.payment).toBe("Pix ou cartão em até 2x");
     expect(workshop.answer).toContain("É para crianças e adolescentes de 7 a 15 anos.");
     expect(workshop.answer).not.toContain("Consulte a equipe sobre a idade indicada.");
   });
@@ -69,6 +70,8 @@ describe("Ajustes class cutoff in America/Recife", () => {
     const course = getAjustesCourse(new Date(date));
     expect(course.duration).toBe("3 meses");
     expect(course.price).toBe("R$ 300,00");
+    expect(course.priceLabel).toBe("Mensalidade");
+    expect(course.totalPrice).toBe("R$ 900,00");
     expect(course.period).toBe("Próxima turma: consulte a equipe");
     expect(course.cta).toBe("Quero saber da próxima turma");
     const prompt = buildSystemPrompt(new Date(date));

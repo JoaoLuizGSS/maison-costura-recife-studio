@@ -24,3 +24,7 @@
 - [x] Atualizar idade e vagas infantis em card, FAQ e Assistente.
 - [x] Atualizar duração e turma de Ajustes, com retorno automático após 09/01 em Recife.
 - [x] Atualizar testes, conferir no navegador e buscar conteúdo antigo. Não publicar.
+
+## Correção do valor de Ajustes (somente prévia)
+- [x] Mostrar mensalidade de R$ 300,00 e total de R$ 900,00, sem 2x, em card, seção, FAQ e Assistente.
+- [x] Atualizar testes e conferir valores e oficinas no navegador. Não publicar.

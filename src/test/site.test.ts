@@ -23,9 +23,10 @@ describe("site info", () => {
     expect(courses.modelagem.price).toBe("R$ 600,00");
     expect(courses.modelagem.priceLabel).toBe("Valor total do curso");
   });
-  it("Ajustes e Reformas keeps its price and duration and directs to the next class", () => {
+  it("Ajustes e Reformas costs R$ 300,00 per month and R$ 900,00 for 3 months", () => {
     expect(courses.ajustes.price).toBe("R$ 300,00");
-    expect(courses.ajustes.priceLabel).toContain("2x");
+    expect(courses.ajustes.priceLabel).toBe("Mensalidade");
+    expect(courses.ajustes.totalPrice).toBe("R$ 900,00");
     expect(courses.ajustes.duration).toBe("3 meses");
     expect(courses.ajustes.perMachine).toBe("1 aluno por máquina");
     expect(courses.ajustes).not.toHaveProperty("schedule");
