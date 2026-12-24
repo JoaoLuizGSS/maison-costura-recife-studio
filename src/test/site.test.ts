@@ -6,8 +6,8 @@ describe("site info", () => {
     expect(businessName).toBe("Maison da Costura");
     expect(contactEmail).toBe("contato@maisondacostura.com.br");
   });
-  it("uses the updated street address without the shop or gallery", () => {
-    expect(address).toBe("Av. Visconde de Suassuna, 337, Santo Amaro. Recife-PE.");
+  it("uses the updated street address with Loja 7 and without the old shop or gallery", () => {
+    expect(address).toBe("Av. Visconde de Suassuna, 337, Loja 7, Santo Amaro. Recife-PE.");
   });
   it("all map links point to the updated address", () => {
     const destination = "Av. Visconde de Suassuna, 337, Santo Amaro, Recife, PE";

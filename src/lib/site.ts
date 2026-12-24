@@ -37,7 +37,7 @@ export const instagramUrl = "https://www.instagram.com/maisondacosturarecife/";
 export const siteDescription = "Cursos e oficinas de corte, costura e modelagem em Santo Amaro, Recife-PE. Veja datas e valores e faça sua pré-inscrição.";
 
 export const address =
-  "Av. Visconde de Suassuna, 337, Santo Amaro. Recife-PE.";
+  "Av. Visconde de Suassuna, 337, Loja 7, Santo Amaro. Recife-PE.";
 const q = "Av. Visconde de Suassuna, 337, Santo Amaro, Recife, PE";
 export const mapsSearchUrl =
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;

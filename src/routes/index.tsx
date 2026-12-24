@@ -233,7 +233,7 @@ function AjustesDetails() {
     <section id="ajustes-e-reformas" className="bg-secondary/60 py-24">
       <div className="mx-auto max-w-6xl px-4">
         <SectionTitle eyebrow="Ajustes e Reformas" title="Aprenda a ajustar e reformar roupas">
-          Um curso rápido e prático para aprender ajustes e reformas de roupas, com atendimento individualizado: 1 aluno por máquina.
+          Um curso prático para aprender ajustes e reformas de roupas, com atendimento individualizado: 1 aluno por máquina.
         </SectionTitle>
         <div className="grid items-start gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>

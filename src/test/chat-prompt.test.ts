@@ -38,7 +38,7 @@ describe("assistant system prompt", () => {
   });
 
   it("includes the official address", () => {
-    expect(prompt).toContain("Av. Visconde de Suassuna, 337, Santo Amaro. Recife-PE.");
+    expect(prompt).toContain("Av. Visconde de Suassuna, 337, Loja 7, Santo Amaro. Recife-PE.");
   });
 
   it("forbids inventing schedules, dates, discounts and installments", () => {

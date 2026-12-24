@@ -480,7 +480,7 @@ Exiba o endereço completo, exatamente como informado:
 
 
 
-Av. Visconde de Suassuna, 337, Santo Amaro, Loja 8 (Galeria Suassuna). Recife-PE.
+Av. Visconde de Suassuna, 337, Loja 7, Santo Amaro. Recife-PE.
 
 
 
@@ -506,7 +506,7 @@ Utilize este endereço para montar o link de pesquisa:
 
 
 
-https://www.google.com/maps/search/?api=1&query=Av.%20Visconde%20de%20Suassuna%2C%20337%2C%20Santo%20Amaro%2C%20Loja%208%2C%20Galeria%20Suassuna%2C%20Recife%2C%20PE
+https://www.google.com/maps/search/?api=1&query=Av.%20Visconde%20de%20Suassuna%2C%20337%2C%20Santo%20Amaro%2C%20Recife%2C%20PE
 
 
 
@@ -570,7 +570,7 @@ Inclua:
 
 - WhatsApp da Laura: (81) 98652-7779.
 
-- Endereço: Av. Visconde de Suassuna, 337, Santo Amaro, Loja 8 (Galeria Suassuna), Recife-PE.
+- Endereço: Av. Visconde de Suassuna, 337, Loja 7, Santo Amaro. Recife-PE.
 
 - Botão ou link para abrir a localização no Google Maps.
 
